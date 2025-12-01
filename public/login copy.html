@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>로그인</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue:#013B84; /* SASA Dark Blue */
+      --sky:#23BAEF;  /* SASA Sky Blue */
+      --on-surface:#1D1B20; /* M3/sys/light/on-surface */
+      --muted:#6D6E71;
+      --border:#404040;
+      --card:rgba(217,217,217,0.1);
+      --bg-grad-from:#FFFFFF;
+      --bg-grad-to:#DEF5FF;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      display:flex;align-items:center;justify-content:center;
+      background: #eef3f7;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Apple SD Gothic Neo,"Noto Sans KR",sans-serif;
+      color:#0a0a0a;
+    }
+    
+    /* 메인 카드 래이아웃 */
+    main.login-main{width:100%; flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-start}
+
+    /* 로고 영역 */
+    .logo-wrap{display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 10px; gap:10px; width:374px; height:198px}
+    .logo{
+      width:393px; height:158px; border-radius:8px;
+      background: url("Gemini_Generated_Image_r1lzl3r1lzl3r1lz.png") center/cover no-repeat, 
+                  linear-gradient(45deg, color-mix(in srgb,var(--sky) 40%, transparent) 0%, color-mix(in srgb,var(--blue) 40%, transparent) 100%);
+    }
+
+    /* 카드 공통 */
+    .login-card{
+      width:374px; max-width:90%;
+      background: #fff; border: .5px solid var(--border); border-radius:12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,.06);
+      padding: 20px 18px; margin-block: 10px;
+    }
+    .login-card h1, .login-card h2 {margin:0 0 8px 0; font-size:18px; color:var(--on-surface)}
+    .login-card p{margin:0 0 12px 0; color:#333; font-size:14px}
+
+    /* 폼 */
+    .login-form{display:flex; flex-direction:column; gap:10px; margin-top:6px}
+    .field-label{font-size:12px; color:rgba(0,0,0,.7)}
+    .input{
+      display:flex; align-items:center; gap:12px; height:40px; padding:8px;
+      background: var(--card); border:.5px solid var(--border); border-radius:3px;
+    }
+    .input input{all:unset; flex:1; font-size:14px; color:#111}
+
+    .remember{ display:flex; align-items:center; gap:6px; height:20px; padding:6px 0 0 }
+    .remember input{ width:12px; height:12px; accent-color:var(--blue) }
+    .remember label{ font-size:10px; color:rgba(0,0,0,.7) }
+
+    .btn{ all:unset; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; user-select:none }
+    .btn-primary{
+      height:40px; border-radius:3px; width:100%;
+      background: linear-gradient(90deg, color-mix(in srgb,var(--sky) 70%, transparent) 0%, color-mix(in srgb,var(--blue) 70%, transparent) 100%);
+      color:#fff; font-size:12px; padding:0 16px; font-weight:500;
+    }
+    .btn-secondary{
+      height:32px; padding:0 12px; border:.5px solid var(--border); border-radius:6px; font-size:12px; color:#222; background:#fff
+    }
+
+    .json-actions{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+    .file-input{display:inline-flex; align-items:center; gap:8px; cursor:pointer}
+    .file-input input{display:none}
+
+    .form-message{min-height:20px; font-size:12px}
+    .form-message[data-state="error"]{color:#B3261E}
+    .form-message[data-state="ok"]{color:#0B6E4F}
+
+    /* 바닥/제스처 바 */
+    .footer{margin-top:auto; width:416px; height:229px; display:flex; align-items:flex-end; justify-content:center; padding:20px 0}
+    .gesture{position:relative; width:430px; height:24px; background:#fff}
+    .gesture::after{content:""; position:absolute; left:calc(50% - 54px); top:10px; width:108px; height:4px; background:var(--on-surface); border-radius:12px}
+
+    /* 접근성 포커스 */
+    :where(button, [role="button"], input):focus-visible{outline:2px solid var(--sky); outline-offset:2px; border-radius:6px}
+  </style>
+</head>
+<body class="app app-login"><div class="statusbar-time" id="status-time">09:41</div>
+      <div class="statusbar-right">
+        <div class="ico wifi" style="background:var(--on-surface);opacity:.1;border-radius:3px"></div>
+        <div class="ico signal" style="right:12px;background:var(--on-surface);opacity:.9;border-radius:3px"></div>
+        <div class="ico battery"></div>
+      </div>
+      <div class="camera-cutout"></div>
+    </div>
+
+    <main class="login-main">
+      <div class="logo-wrap"><div class="logo" role="img" aria-label="앱 로고"></div></div>
+
+      <!-- 로그인 카드 -->
+      <section class="login-card" aria-labelledby="login-title">
+        <h1 id="login-title">로그인</h1>
+        <p class="login-intro">등록된 학번과 비밀번호를 입력하면 서버의 user.json에 세션이 저장된다.</p>
+
+        <form id="login-form" class="login-form" autocomplete="current-password">
+          <label for="login-student-id" class="field-label">아이디</label>
+          <div class="input">
+            <input id="login-student-id" name="studentId" type="text" inputmode="numeric" pattern="\d+" required placeholder="예: 24001"/>
+          </div>
+
+          <label for="login-password" class="field-label">비밀번호</label>
+          <div class="input">
+            <input id="login-password" name="password" type="password" required placeholder="비밀번호를 입력하세요"/>
+          </div>
+
+          <div class="remember">
+            <input id="remember-id" type="checkbox" />
+            <label for="remember-id">아이디 저장</label>
+          </div>
+
+          <button type="submit" class="btn btn-primary">로그인</button>
+        </form>
+        <p class="form-message" data-login-message aria-live="polite"></p>
+      </section>
+
+      <!-- 회원가입 카드 -->
+      <section class="login-card" aria-labelledby="register-title">
+        <h2 id="register-title">회원가입</h2>
+        <p class="section-help">학번과 비밀번호를 등록하면 <strong>서버에서 안전한 해시</strong>로 변환되어 저장된다.</p>
+        <form id="register-form" class="login-form" autocomplete="off">
+          <label for="register-student-id" class="field-label">아이디</label>
+          <div class="input">
+            <input id="register-student-id" name="studentId" type="text" inputmode="numeric" pattern="\d+" required placeholder="예: 24001"/>
+          </div>
+
+          <label for="register-password" class="field-label">비밀번호</label>
+          <div class="input">
+            <input id="register-password" name="password" type="password" minlength="4" required placeholder="4자 이상 입력"/>
+          </div>
+
+          <button type="submit" class="btn btn-secondary">등록</button>
+        </form>
+        <p class="form-message" data-register-message aria-live="polite"></p>
+      </section>
+
+      <!-- 서버 데이터 미리보기 카드 -->
+      <section class="login-card" aria-labelledby="data-title">
+        <h2 id="data-title">서버의 저장된 로그인 정보</h2>
+        <div class="json-actions">
+          <button type="button" class="btn btn-secondary" id="refresh-json">새로고침</button>
+          <button type="button" class="btn btn-secondary" id="export-json">user.json 저장</button>
+          <label class="file-input" for="import-json">
+            <input id="import-json" type="file" accept="application/json"/> user.json 불러오기
+          </label>
+        </div>
+        <pre id="json-preview" class="json-preview" aria-live="polite" style="margin-top:8px; max-height:180px; overflow:auto; background:#fafafa; border:.5px solid var(--border); border-radius:8px; padding:12px"></pre>
+      </section></div>
+    </main>
+
+  <script>
+    // 상태바 시간 표시
+    (function updateClock(){
+      const el=document.getElementById('status-time');
+      if(!el) return;
+      const d=new Date();
+      const hh=String(d.getHours()).padStart(2,'0');
+      const mm=String(d.getMinutes()).padStart(2,'0');
+      el.textContent=hh+":"+mm;
+      setTimeout(updateClock, 20_000);
+    })();
+
+    (function(){
+      const loginForm=document.getElementById('login-form');
+      const registerForm=document.getElementById('register-form');
+      const loginMsg=document.querySelector('[data-login-message]');
+      const registerMsg=document.querySelector('[data-register-message]');
+      const jsonPreview=document.getElementById('json-preview');
+      const exportBtn=document.getElementById('export-json');
+      const refreshBtn=document.getElementById('refresh-json');
+      const importInput=document.getElementById('import-json');
+      const loginStudentInput=document.getElementById('login-student-id');
+      const remember=document.getElementById('remember-id');
+
+      init();
+
+      // 로그인
+      loginForm.addEventListener('submit', async (event)=>{
+        event.preventDefault();
+        const studentId=loginForm.studentId.value.trim();
+        const password=loginForm.password.value;
+        if(!/^\d+$/.test(studentId)){showMessage(loginMsg,'학번은 숫자만 입력해주세요.',true);return;}
+        try{
+          const res=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({studentId,password})});
+          if(!res.ok){
+            const e=await res.json().catch(()=>({}));
+            showMessage(loginMsg, e.error==='invalid_password'?'비밀번호가 일치하지 않는다.':'로그인에 실패했다.', true);
+            return;
+          }
+          showMessage(loginMsg,'로그인 성공! 서버 user.json에 세션이 기록됐다.', false);
+          if(remember.checked){ localStorage.setItem('lastStudentId', studentId); } else { localStorage.removeItem('lastStudentId'); }
+          loginForm.reset();
+          await renderJson();
+          redirectToHome(studentId);
+        }catch(_){ showMessage(loginMsg,'로그인 요청 중 오류가 발생했다.',true); }
+      });
+
+      // 회원가입
+      registerForm.addEventListener('submit', async (event)=>{
+        event.preventDefault();
+        const studentId=registerForm.studentId.value.trim();
+        const password=registerForm.password.value;
+        if(!/^\d+$/.test(studentId)){showMessage(registerMsg,'학번은 숫자만 입력해주세요.',true);return;}
+        if(password.length<4){showMessage(registerMsg,'비밀번호는 4자 이상 입력해주세요.',true);return;}
+        try{
+          const res=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({studentId,password})});
+          if(!res.ok){
+            const e=await res.json().catch(()=>({}));
+            showMessage(registerMsg, e.error==='user_exists'?'이미 등록된 학번이다. 로그인하라.':'등록 중 오류가 발생했다.', true);
+            return;
+          }
+          showMessage(registerMsg,'등록이 완료됐다! 바로 로그인을 진행할 수 있다.', false);
+          registerForm.reset();
+          loginStudentInput.value=studentId;
+          await renderJson();
+        }catch(_){ showMessage(registerMsg,'회원가입 요청 중 오류가 발생했다.',true); }
+      });
+
+      // JSON 새로고침
+      refreshBtn.addEventListener('click', renderJson);
+
+      // JSON 내보내기
+      exportBtn.addEventListener('click', async ()=>{
+        try{
+          const res=await fetch(`/user.json?t=${Date.now()}`);
+          if(!res.ok) throw new Error('fetch_failed');
+          const blob=await res.blob();
+          const url=URL.createObjectURL(blob);
+          const a=document.createElement('a');
+          a.href=url; a.download='user.json';
+          document.body.appendChild(a); a.click(); a.remove();
+          URL.revokeObjectURL(url);
+        }catch{ showMessage(registerMsg,'user.json 저장에 실패했다.', true); }
+      });
+
+      // JSON 불러오기
+      importInput.addEventListener('change', (event)=>{
+        const [file]=event.target.files||[]; if(!file) return;
+        const reader=new FileReader();
+        reader.onload=async (ev)=>{
+          try{
+            const payload=JSON.parse(String(ev.target?.result||'{}'));
+            const res=await fetch('/api/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+            if(!res.ok) throw new Error('import_failed');
+            await renderJson();
+            showMessage(registerMsg,'user.json 파일을 성공적으로 불러왔다.',false);
+          }catch(err){ showMessage(registerMsg,'user.json 파일을 읽는 중 오류가 발생했다.',true); }
+          finally{ importInput.value=''; }
+        };
+        reader.readAsText(file);
+      });
+
+      async function init(){
+        const last=localStorage.getItem('lastStudentId');
+        if(last){ loginStudentInput.value=last; remember.checked=true; }
+        await renderJson();
+      }
+
+      async function renderJson(){
+        try{
+          const res=await fetch(`/user.json?t=${Date.now()}`);
+          if(!res.ok) throw new Error('fetch_failed');
+          const json=await res.json();
+          jsonPreview.textContent=JSON.stringify(json,null,2);
+        }catch(_){
+          jsonPreview.textContent='{\n "users": [],\n "sessions": []\n}';
+        }
+      }
+
+      function showMessage(target, message, isError){
+        if(!target) return; target.textContent=message; target.dataset.state=isError?'error':'ok';
+      }
+
+      function redirectToHome(studentId){
+        const url=`home.html?studentId=${encodeURIComponent(studentId)}`;
+        window.location.href=url;
+      }
+    })();
+  </script>
+</body>
+</html>

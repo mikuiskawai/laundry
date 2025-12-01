@@ -1,0 +1,122 @@
+:root {
+  --blue:#013B84; --sky:#23BAEF; --fg:#0a0a0a; --muted:#6b7280;
+  --card:#ffffff; --bg:#f7fafc; --danger:#e11d48; --line:#e5e7eb;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;background:var(--bg);color:var(--fg);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Apple SD Gothic Neo,"Noto Sans KR",sans-serif
+}
+
+/* 헤더 */
+.app-header{
+  position:sticky;top:0;z-index:10;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:14px 16px;background:#fff;border-bottom:1px solid var(--line)
+}
+.logo{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--sky));box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.student-id{margin:0;font-size:18px;font-weight:800;color:var(--blue)}
+.icon-btn{
+  margin-left:auto;display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:10px;border:1px solid var(--line);
+  background:#f7f9ff;cursor:pointer
+}
+.icon-btn svg{display:block}
+
+/* 레이아웃 */
+.app-main{padding:14px 16px 28px;display:grid;gap:14px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow:hidden;border:1px solid #eef2f7}
+.card-body{padding:16px}
+.card-title{margin:0 0 6px;font-size:16px;font-weight:700}
+.card-sub{margin:0 0 12px;color:var(--muted);font-size:13px}
+
+/* 히어로 */
+.hero{background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff}
+.hero .card-body{padding:22px 18px}
+.greet{margin:0 0 6px;font-size:14px;opacity:.95}
+.sep{margin:0 6px;color:rgba(255,255,255,.7)}
+.hero-time-main{margin:2px 0;font-size:36px;font-weight:900;letter-spacing:.2px}
+.hero-time-sub{margin:4px 0 0;font-size:14px;opacity:.9}
+.hero-time{margin:6px 0 0;font-size:12px;opacity:.9}
+
+/* 히어로 아래 큰 버튼 */
+.actions-hero .btn-hero{
+  width:100%;padding:14px 18px;font-size:18px;font-weight:600;border-radius:14px
+}
+
+/* 통계 미니 카드 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mini{
+  background:#fff;border-radius:14px;display:flex;flex-direction:column;gap:4px;
+  align-items:flex-start;padding:12px;border:1px solid #eef2f7
+}
+.mini-title{margin:0;font-size:12px;color:var(--muted)}
+.mini-value{margin:0;font-size:20px;font-weight:800}
+
+/* 컨트롤 묶음 */
+.controls-grid{display:grid;gap:14px}
+.reminder-form{display:grid;gap:10px}
+.reminder-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0}
+.reminder-input{padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.reminder-list{margin:0;padding-left:18px}
+.helper-text{margin:6px 0 0;color:var(--muted);font-size:12px}
+.divider{border:0;border-top:1px dashed var(--line);margin:6px 0}
+
+/* 버튼 */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;border:0;border-radius:12px;padding:10px 14px;cursor:pointer
+}
+.btn-ico svg{display:block}
+.btn-primary{background:var(--blue);color:#fff}
+.btn-ghost{background:#eef2ff;color:var(--blue)}
+.btn-danger-outline{
+  display:block;width:100%;background:#fff;color:var(--danger);
+  border:2px solid var(--danger);padding:12px 16px;border-radius:12px;
+  font-weight:600;text-align:center
+}
+
+/* 학년 옵션 */
+.grade-options{display:flex;gap:10px;justify-content:center}
+.grade-option{
+  padding:8px 12px;border-radius:10px;background:#f8fafc;display:flex;align-items:center;gap:6px;
+  border:1px solid var(--line)
+}
+.grade-option input{accent-color:var(--blue)}
+
+/* 다가오는 일정 */
+.upcoming-list{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.upcoming-item{padding:10px 12px;border:1px dashed var(--line);border-radius:10px;background:#fbfdff}
+
+/* 알림 박스 */
+.alert{
+  display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:#f8fbff;border:1px solid #dbeafe
+}
+.alert-icon{width:28px;height:28px;border-radius:8px;background:#eef6ff;display:flex;align-items:center;justify-content:center}
+.alert-title{display:block;font-weight:700;margin-bottom:2px}
+.alert-text{margin:0;font-size:13px;color:#0b1f3a}
+
+/* 접근성 유틸 */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* 푸터 */
+.app-footer{padding:18px 16px}
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:1000}
+.modal.open{display:flex}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.38)}
+.modal-dialog{
+  position:relative;z-index:1;background:#fff;border:1px solid #eef2f7;border-radius:16px;
+  box-shadow:0 12px 32px rgba(0,0,0,.18);padding:18px;max-width:440px;width:calc(100% - 32px)
+}
+.modal-title{margin:0 0 8px;font-size:18px;font-weight:800;color:var(--blue)}
+.modal-text{margin:0 0 8px;font-size:14px}
+.modal-list{margin:0 0 12px;padding-left:18px;color:var(--muted);font-size:13px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.modal-close{
+  position:absolute;top:8px;right:8px;border:1px solid #e5e7eb;background:#fff;border-radius:8px;
+  width:30px;height:30px;line-height:28px;text-align:center;font-size:18px;cursor:pointer
+}
+/* 스크롤 잠금 */
+body.modal-lock{overflow:hidden}

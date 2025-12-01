@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>로그인 / 회원가입</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: system-ui, -apple-system, "Noto Sans KR", sans-serif;
+      background: linear-gradient(180deg, #ffffff 70%, #def5ff 100%);
+      color: #111827;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      gap: 24px;
+    }
+
+    /* 로고 영역 */
+    .logo-area {
+      text-align: center;
+    }
+
+    .logo-img {
+      width: 260px;
+      height: auto;
+      margin-bottom: 6px;
+    }
+
+    .logo-text {
+      font-size: 13px;
+      color: #6b7280;
+    }
+
+    /* 메인 카드 컨테이너 */
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
+      padding: 20px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* 탭 영역 */
+    .auth-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 4px;
+      background: #f3f4f6;
+      border-radius: 6px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: none;
+      padding: 8px 0;
+      font-size: 13px;
+      border-radius: 4px;
+      background: transparent;
+      color: #6b7280;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(
+        90deg,
+        rgba(35, 186, 239, 0.9),
+        rgba(1, 59, 132, 0.96)
+      );
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+      font-weight: 600;
+    }
+
+    /* 폼 공통 */
+    .auth-views {
+      margin-top: 4px;
+    }
+
+    .auth-view {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .auth-view.active {
+      display: flex;
+    }
+
+    .field-label {
+      font-size: 11px;
+      color: rgba(0,0,0,0.78);
+    }
+
+    .auth-view input {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 13px;
+      border: 0.5px solid #404040;
+      border-radius: 3px;
+      background: rgba(217,217,217,0.08);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .auth-view input:focus {
+      border-color: #23baef;
+      box-shadow: 0 0 0 1px rgba(35,186,239,0.2);
+      background: #ffffff;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 3px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.12s ease;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(35,186,239,0.9),
+        rgba(1,59,132,0.96)
+      );
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.25);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: #f3f4f6;
+      color: #111827;
+      box-shadow: 0 1px 3px rgba(15,23,42,0.14);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(15,23,42,0.18);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 1px 4px rgba(15,23,42,0.2);
+      opacity: 0.96;
+    }
+
+    .form-message {
+      font-size: 11px;
+      min-height: 1.2em;
+      margin-top: 2px;
+    }
+
+    .form-message[data-state="error"] {
+      color: #dc2626;
+    }
+
+    .form-message[data-state="ok"] {
+      color: #16a34a;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="logo-area">
+    <img src="/image/logo.png" alt="앱 로고" class="logo-img" />
+  </div>
+
+  <section class="auth-card" aria-label="로그인 및 회원가입">
+    <div class="auth-tabs">
+      <button type="button" class="tab-btn active" data-tab="login">로그인</button>
+      <button type="button" class="tab-btn" data-tab="register">회원가입</button>
+    </div>
+
+    <div class="auth-views">
+      <!-- 로그인 뷰 -->
+      <form id="login-view" class="auth-view active" autocomplete="current-password">
+        <label for="login-student-id" class="field-label">아이디</label>
+        <input id="login-student-id" name="studentId" type="text"
+               inputmode="numeric" pattern="\d+" required placeholder="예: 24001" />
+
+        <label for="login-password" class="field-label">비밀번호</label>
+        <input id="login-password" name="password" type="password"
+               required placeholder="비밀번호를 입력하세요" />
+
+        <button type="submit" class="btn btn-primary">로그인</button>
+        <p class="form-message" data-login-message></p>
+      </form>
+
+      <!-- 회원가입 뷰 -->
+      <form id="register-view" class="auth-view" autocomplete="off">
+        <label for="register-student-id" class="field-label">아이디</label>
+        <input id="register-student-id" name="studentId" type="text"
+               inputmode="numeric" pattern="\d+" required placeholder="예: 24001" />
+
+        <label for="register-password" class="field-label">비밀번호</label>
+        <input id="register-password" name="password" type="password"
+               minlength="4" required placeholder="4자 이상 입력" />
+
+        <button type="submit" class="btn btn-secondary">회원가입</button>
+        <p class="form-message" data-register-message></p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const loginView = document.getElementById('login-view');
+      const registerView = document.getElementById('register-view');
+      const loginMsg = document.querySelector('[data-login-message]');
+      const registerMsg = document.querySelector('[data-register-message]');
+      const loginIdInput = document.getElementById('login-student-id');
+      const registerIdInput = document.getElementById('register-student-id');
+
+      /* 탭 전환 */
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.dataset.tab;
+          tabButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          if (tab === 'login') {
+            loginView.classList.add('active');
+            registerView.classList.remove('active');
+            loginMsg.textContent = '';
+          } else {
+            registerView.classList.add('active');
+            loginView.classList.remove('active');
+            registerMsg.textContent = '';
+          }
+        });
+      });
+
+      /* 로그인 처리 */
+      loginView.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const studentId = loginView.studentId.value.trim();
+        const password = loginView.password.value;
+
+        if (!/^\d+$/.test(studentId)) {
+          showMessage(loginMsg, '학번은 숫자만 입력해야 한다.', true);
+          return;
+        }
+
+        try {
+          const res = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ studentId, password })
+          });
+
+          if (!res.ok) {
+            const e = await res.json().catch(() => ({}));
+            if (e.error === 'invalid_password') {
+              showMessage(loginMsg, '비밀번호가 일치하지 않는다.', true);
+            } else if (e.error === 'user_not_found') {
+              showMessage(loginMsg, '등록되지 않은 아이디다.', true);
+            } else {
+              showMessage(loginMsg, '로그인에 실패했다.', true);
+            }
+            return;
+          }
+
+          showMessage(loginMsg, '로그인 성공.', false);
+          loginView.reset();
+          redirectToHome(studentId);
+        } catch (_) {
+          showMessage(loginMsg, '로그인 요청 중 오류가 발생했다.', true);
+        }
+      });
+
+      /* 회원가입 처리 */
+      registerView.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const studentId = registerView.studentId.value.trim();
+        const password = registerView.password.value;
+
+        if (!/^\d+$/.test(studentId)) {
+          showMessage(registerMsg, '학번은 숫자만 입력해야 한다.', true);
+          return;
+        }
+        if (password.length < 4) {
+          showMessage(registerMsg, '비밀번호는 4자 이상이어야 한다.', true);
+          return;
+        }
+
+        try {
+          const res = await fetch('/api/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ studentId, password })
+          });
+
+          if (!res.ok) {
+            const e = await res.json().catch(() => ({}));
+            if (e.error === 'user_exists') {
+              showMessage(registerMsg, '이미 등록된 아이디다.', true);
+            } else {
+              showMessage(registerMsg, '회원가입에 실패했다.', true);
+            }
+            return;
+          }
+
+          showMessage(registerMsg, '회원가입이 완료됐다.', false);
+          registerView.reset();
+
+          // 가입 후 로그인 탭으로 전환
+          tabButtons.forEach(b => {
+            if (b.dataset.tab === 'login') b.classList.add('active');
+            else b.classList.remove('active');
+          });
+          registerView.classList.remove('active');
+          loginView.classList.add('active');
+          loginIdInput.value = studentId;
+        } catch (_) {
+          showMessage(registerMsg, '회원가입 요청 중 오류가 발생했다.', true);
+        }
+      });
+
+      function showMessage(target, msg, isError) {
+        if (!target) return;
+        target.textContent = msg;
+        target.dataset.state = isError ? 'error' : 'ok';
+      }
+
+      function redirectToHome(studentId) {
+        const url = `home.html?studentId=${encodeURIComponent(studentId)}`;
+        window.location.href = url;
+      }
+    })();
+  </script>
+</body>
+</html>

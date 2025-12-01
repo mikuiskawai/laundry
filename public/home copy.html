@@ -1,0 +1,830 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>RUN!!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#013B84" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="app app-home">
+  <!-- 상단: 로고와 학번 + 알림(종) -->
+  <header class="app-header">
+    <div class="logo" aria-hidden="true"></div>
+    <h1 class="student-id" user-id>2716</h1>
+    <button class="icon-btn notification-btn" id="notification-permission-btn" aria-label="알림 권한 요청" title="알림 권한 요청">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 22a2 2 0 0 0 2-2H10a2 2 0 0 0 2 2Zm6-6v-5a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2Z"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="app-main">
+    <!-- 히어로: 인사/카운트다운/마감 라벨/시간 -->
+    <section class="card hero" aria-labelledby="hero-title">
+      <div class="card-body">
+        <h2 id="hero-title" class="sr-only">마감까지 남은 시간</h2>
+        <p class="greet">
+          <strong data-grade-title>1학년 세탁물 제출</strong>
+          <span class="sep">·</span>
+          <span data-location>빨래 제출함</span>
+        </p>
+
+        <p class="hero-time-main" data-countdown>0일 00시간 00분</p>
+        <p class="hero-time-sub">남았어요</p>
+        <p class="hero-time">
+          <span data-due-label>오늘 마감</span>
+          <span class="sep">·</span>
+          <time datetime="" data-due-time>오후 6:00</time>
+        </p>
+      </div>
+    </section>
+
+    <!-- 히어로 바로 아래 큰 제출 버튼 -->
+    <section class="actions-hero">
+      <button class="btn btn-primary btn-hero" data-action="mark-submitted" aria-label="세탁물 제출 완료로 표시">
+        <span class="btn-ico" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+        </span>
+        <span class="btn-text">제출 완료 표시</span>
+      </button>
+      <p class="helper-text" data-submission-status role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- 제출 기록 요약 -->
+    <section class="card" aria-labelledby="stats-title">
+      <div class="card-body">
+        <h2 id="stats-title" class="card-title">제출 기록</h2>
+        <div class="stats">
+          <div class="mini">
+            <p class="mini-title">제출 연속</p>
+            <p class="mini-value"><span data-streak-count>0</span>주</p>
+          </div>
+          <div class="mini">
+            <p class="mini-title">총 제출 횟수</p>
+            <p class="mini-value" data-submissions>0</p>
+          </div>
+          <div class="mini">
+            <p class="mini-title">정시 제출 비율</p>
+            <p class="mini-value" data-on-time-rate>0%</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 알림/학년 설정 -->
+    <section class="card" aria-labelledby="controls-title">
+      <div class="card-body controls-grid">
+        <h2 id="controls-title" class="card-title">알림 설정</h2>
+        <p class="card-sub">알림을 설정해 빨래를 놓치지 마세요.</p>
+
+        <!-- 마감 안내 문구 -->
+        <div class="alert alert-deadline" role="status" aria-live="polite">
+          <div class="alert-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24">
+              <path d="M12 9v4m0 4h.01M10.29 3.86 1.82 19a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/>
+            </svg>
+          </div>
+          <div class="alert-content">
+            <strong class="alert-title">마감 알림</strong>
+            <p class="alert-text" data-alert-text>최신 마감 시간을 가져오는 중...</p>
+          </div>
+        </div>
+
+        <!-- 프리셋 알림 -->
+        <div class="reminder-form" data-reminder-form>
+          <label class="reminder-label" for="reminder-offset">알림 보내기</label>
+          <div class="reminder-row" id="reminder-offset" role="group" aria-label="프리셋 예약">
+            <label><input type="checkbox" value="10" checked> 10분 전</label>
+            <label><input type="checkbox" value="15"> 15분 전</label>
+            <label><input type="checkbox" value="30"> 30분 전</label>
+            <label><input type="checkbox" value="60"> 1시간 전</label>
+            <label><input type="checkbox" value="120"> 2시간 전</label>
+            <button type="button" class="btn btn-ghost" data-action="set-reminder">알림 예약</button>
+          </div>
+
+          <!-- 직접 시간 추가 -->
+          <div class="reminder-row extra">
+            <input type="time" id="reminder-time" class="reminder-input" />
+            <button type="button" class="btn btn-ghost" data-action="add-reminder">시간 직접 추가</button>
+          </div>
+          <ul id="reminder-list" class="reminder-list"></ul>
+
+          <!-- 디버그 단추 -->
+          <div class="reminder-row">
+            <button type="button" class="btn" id="notify-now">지금 알림</button>
+            <button type="button" class="btn" id="notify-1min">1분 후 알림</button>
+            <span class="helper-text" id="debug-line" style="margin-left:8px"></span>
+          </div>
+
+          <p class="helper-text" data-reminder-status role="status" aria-live="polite"></p>
+          <p class="helper-text" data-notification-status role="status" aria-live="polite"></p>
+        </div>
+
+        <hr class="divider" />
+
+        <!-- 학년 선택 -->
+        <div>
+          <h3 class="card-title" style="font-size:14px;margin-top:4px">학년 설정</h3>
+          <form id="grade-selector" aria-describedby="grade-helper">
+            <fieldset>
+              <legend class="sr-only">학년 선택</legend>
+              <div class="grade-options">
+                <label class="grade-option"><input type="radio" name="grade" value="1" /><span>1</span></label>
+                <label class="grade-option"><input type="radio" name="grade" value="2" /><span>2</span></label>
+                <label class="grade-option"><input type="radio" name="grade" value="3" /><span>3</span></label>
+              </div>
+            </fieldset>
+          </form>
+          <p id="grade-helper" class="helper-text">언제든지 학년을 바꿀 수 있어요. 알림은 일정에 맞춰 자동 조정됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 다가오는 일정 -->
+    <section class="card" aria-labelledby="upcoming-title">
+      <div class="card-body">
+        <h2 id="upcoming-title" class="card-title">다가오는 일정</h2>
+        <p class="card-sub">다음 수거 시간을 한눈에 확인하세요.</p>
+        <ul class="upcoming-list" data-upcoming-list aria-live="polite"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <a href="login.html" class="btn-danger-outline" role="button" aria-label="로그아웃하고 로그인 화면으로 이동">로그아웃</a>
+  </footer>
+
+  <!-- 🔔 알림 권한 모달 -->
+  <div class="modal" id="notif-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="notif-modal-title">
+      <button class="modal-close" type="button" aria-label="닫기" data-close-modal>&times;</button>
+
+      <h3 id="notif-modal-title" class="modal-title">알림 켜기</h3>
+      <p class="modal-text">세탁 마감 전에 브라우저 푸시 알림을 받으려면 권한이 필요해요.</p>
+
+      <ul class="modal-list">
+        <li>알림은 HTTPS(또는 <code>localhost</code>)에서만 동작해요.</li>
+        <li>차단되어 있다면 사이트 설정에서 알림을 허용으로 바꿔주세요.</li>
+      </ul>
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="btn-allow-notif">허용</button>
+        <button class="btn btn-ghost" data-close-modal>나중에</button>
+      </div>
+
+      <p class="helper-text" id="notif-modal-hint">
+        팝업이 보이지 않으면, 주소창 옆 자물쇠 아이콘 → 사이트 설정 → 알림 <b>허용</b>으로 바꿔보세요.
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= JS ================= -->
+  <script>
+    (() => {
+      // ====== 1. VAPID 공개키 (서버 .env와 동일한 public key) ======
+      const VAPID_PUBLIC_KEY = 'BO_L-rEFsdyOpiT_Z_I9DfaaWOTh3p8tgYcnE2jB-3OPhwBBdEUe1EiKSDoRdM80Q0ToiNomCZRDGT1k_LYGbGg';
+
+      function urlBase64ToUint8Array(base64String) {
+        const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+        const base64 = (base64String + padding)
+          .replace(/-/g, '+')
+          .replace(/_/g, '/');
+        const rawData = atob(base64);
+        const outputArray = new Uint8Array(rawData.length);
+        for (let i = 0; i < rawData.length; ++i) {
+          outputArray[i] = rawData.charCodeAt(i);
+        }
+        return outputArray;
+      }
+
+      async function registerServiceWorker() {
+        if (!('serviceWorker' in navigator)) return null;
+        try {
+          const reg = await navigator.serviceWorker.register('/sw.js');
+          console.log('ServiceWorker registered', reg);
+          return reg;
+        } catch (e) {
+          console.error('SW 등록 실패', e);
+          return null;
+        }
+      }
+
+      async function ensureServiceWorkerAndSubscribe() {
+        if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+          console.warn('푸시를 지원하지 않는 브라우저입니다.');
+          return null;
+        }
+
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') {
+          return null;
+        }
+
+        const express = require('express');
+        const store = require('../utils/store');
+
+        const router = express.Router();
+
+        // SW 준비될 때까지 대기
+        const reg = await navigator.serviceWorker.ready;
+
+        // 이미 구독이 있으면 그대로 서버에 보내서 저장만 다시 함
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(VAPID_PUBLIC_KEY),
+          });
+        }
+
+        await fetch('/api/push/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(sub),
+        });
+
+        return sub;
+      }
+
+      // --- 데이터와 상태 ---
+      const gradeSchedules = {
+        "1": { label: "1학년 세탁물 제출", short: "1학년", weekday: 1, deadline: "18:30", location: "빨래 제출함", notes: "" },
+        "2": { label: "2학년 세탁물 제출", short: "2학년", weekday: 2, deadline: "23:10", location: "빨래 제출함", notes: "" },
+        "3": { label: "3학년 세탁물 제출", short: "3학년", weekday: 5, deadline: "18:30", location: "빨래 제출함", notes: "" }
+      };
+      const defaultProgress = { streak: 0, submissions: 0, onTimeHits: 0, lastSubmission: null, lastOnTime: null};
+      const storageKeys = { grade: "laundry-app-grade", progress: "laundry-app-progress" };
+
+      // --- 엘리먼트 ---
+      const gradeForm = document.getElementById("grade-selector");
+      const gradeRadios = gradeForm.querySelectorAll('input[name="grade"]');
+      const UserId = document.querySelector('[user-id]');
+      const dueLabelEl = document.querySelector('[data-due-label]');
+      const dueTimeEl = document.querySelector('[data-due-time]');
+      const countdownEl = document.querySelector('[data-countdown]');
+      const locationEl = document.querySelector('[data-location]');
+      const gradeTitleEl = document.querySelector('[data-grade-title]');
+      const alertTextEl = document.querySelector('[data-alert-text]');
+      const reminderStatusEl = document.querySelector('[data-reminder-status]');
+      const submissionStatusEl = document.querySelector('[data-submission-status]');
+      const markButton = document.querySelector('[data-action="mark-submitted"]');
+      const reminderButton = document.querySelector('[data-action="set-reminder"]');
+      const notificationBtn = document.getElementById('notification-permission-btn');
+      const notificationStatusEl = document.querySelector('[data-notification-status]');
+      const streakCountEl = document.querySelector('[data-streak-count]');
+      const submissionsEl = document.querySelector('[data-submissions]');
+      const onTimeEl = document.querySelector('[data-on-time-rate]');
+      const upcomingList = document.querySelector('[data-upcoming-list]');
+      const reminderPresetGroup = document.getElementById('reminder-offset');
+      const customTimeInput = document.getElementById('reminder-time');
+      const addReminderBtn = document.querySelector('[data-action="add-reminder"]');
+      const customListEl = document.getElementById('reminder-list');
+      const btnTextEl = document.querySelector('[data-action="mark-submitted"] .btn-text');
+
+      // 🔔 모달 요소
+      const notifModal = document.getElementById('notif-modal');
+      const btnAllowNotif = document.getElementById('btn-allow-notif');
+      const closeModalEls = document.querySelectorAll('[data-close-modal]');
+
+      // --- 포매터 ---
+      const dayFormatter = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', weekday: 'short' });
+      const timeFormatter = new Intl.DateTimeFormat('ko-KR', { hour: 'numeric', minute: '2-digit', hour12: true });
+      const fullFormatter = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short' });
+
+      // --- 상태값 ---
+      let progress = loadProgress();
+      let activeGrade = loadGrade();
+      let currentNextDue = null;
+      let countdownTimerId = null;
+      let reminderTimeouts = [];
+      let customReminders = [];
+
+      // --- 초기화 ---
+      ensureSecureContext();
+      setInitialGrade();
+      wireEvents();
+      updateProgressUI();
+      updateView();
+      syncNotificationButton();
+      updateSubmitButtonUI();
+      registerServiceWorker(); // SW 등록 시도
+
+      function ensureSecureContext() {
+        if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+          if (notificationStatusEl) {
+            notificationStatusEl.textContent = '알림 권한은 HTTPS 또는 http://localhost 에서만 제대로 동작합니다.';
+            notificationStatusEl.dataset.state = 'error';
+          }
+        }
+      }
+
+      function wireEvents() {
+        gradeRadios.forEach((radio) => {
+          radio.addEventListener('change', (event) => {
+            if (event.target.checked) {
+              activeGrade = event.target.value;
+              try { localStorage.setItem(storageKeys.grade, activeGrade); } catch (_) { }
+              updateView(true);
+            }
+          });
+        });
+        if (markButton) markButton.addEventListener('click', handleSubmissionToggle);
+        if (reminderButton) reminderButton.addEventListener('click', handlePresetReminder);
+        if (addReminderBtn) addReminderBtn.addEventListener('click', handleAddReminder);
+
+        // 🔔 종 버튼 → 모달 열기
+        if (notificationBtn) {
+          notificationBtn.addEventListener('click', () => {
+            if (!('Notification' in window)) {
+              notificationStatusEl.textContent = '이 브라우저에서는 알림을 사용할 수 없어요.';
+              notificationStatusEl.dataset.state = 'error';
+              return;
+            }
+            if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+              notificationStatusEl.textContent = '알림 권한은 HTTPS 또는 http://localhost 에서만 제대로 동작합니다.';
+              notificationStatusEl.dataset.state = 'error';
+            }
+            openNotificationModal();
+          });
+        }
+
+        // 모달 - 허용 버튼
+        if (btnAllowNotif) {
+          btnAllowNotif.addEventListener('click', async () => {
+            await requestNotificationPermission();
+            if (Notification.permission === 'granted') {
+              closeNotificationModal();
+            } else if (Notification.permission === 'denied') {
+              const hint = document.getElementById('notif-modal-hint');
+              hint.textContent = '이전에 차단하셨어요. 주소창 옆 자물쇠 → 사이트 설정 → 알림을 "허용"으로 변경하세요.';
+            }
+          });
+        }
+
+        // 모달 닫기 (배경/닫기 버튼/ESC)
+        closeModalEls.forEach(el => el.addEventListener('click', closeNotificationModal));
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && notifModal?.classList.contains('open')) closeNotificationModal();
+        });
+      }
+
+      function loadProgress() {
+        try { const s = localStorage.getItem(storageKeys.progress); if (s) return { ...defaultProgress, ...JSON.parse(s) }; } catch (_) { }
+        return { ...defaultProgress };
+      }
+      function saveProgress() { try { localStorage.setItem(storageKeys.progress, JSON.stringify(progress)); } catch (_) { } }
+      function loadGrade() {
+        try { const s = localStorage.getItem(storageKeys.grade); if (s && gradeSchedules[s]) return s; } catch (_) { }
+        return '1';
+      }
+      function loadName() {
+	      const user = store.findUser(String(studentId));
+        return {user};
+      }
+      function setInitialGrade() {
+        let matched = false;
+        gradeRadios.forEach(r => { if (r.value === activeGrade) { r.checked = true; matched = true; } });
+        if (!matched && gradeRadios[0]) { gradeRadios[0].checked = true; activeGrade = gradeRadios[0].value; }
+      }
+
+      function updateView(announceReset = false) {
+        const schedule = gradeSchedules[activeGrade] || gradeSchedules['1'];
+        const nextDue = computeNextDue(schedule);
+        currentNextDue = nextDue;
+        updateCardDetails(schedule, nextDue);
+        updateCountdown(nextDue);
+        buildUpcoming(schedule, nextDue);
+        clearAllPresetReminders(announceReset);
+        clearAllCustomReminders(announceReset);
+      }
+
+      function computeNextDue(schedule) {
+        const now = new Date();
+        const due = new Date(now);
+        const [h, m] = schedule.deadline.split(':').map(Number);
+        due.setHours(h || 0, m || 0, 0, 0);
+        const dayDiff = (schedule.weekday - now.getDay() + 7) % 7;
+        if (dayDiff === 0 && due <= now) due.setDate(due.getDate() + 7);
+        else if (dayDiff > 0) due.setDate(due.getDate() + dayDiff);
+        return due;
+      }
+
+      function updateCardDetails(schedule, nextDue) {
+        if (gradeTitleEl) gradeTitleEl.textContent = schedule.label;
+        if (locationEl) locationEl.textContent = schedule.location;
+        if (dueTimeEl) {
+          dueTimeEl.textContent = timeFormatter.format(nextDue);
+          dueTimeEl.setAttribute('datetime', nextDue.toISOString());
+        }
+        if (dueLabelEl) dueLabelEl.textContent = buildDueLabel(nextDue);
+        if (alertTextEl) alertTextEl.textContent = `${formatFullDate(nextDue)}까지 ${schedule.location}에 제출하세요. ${schedule.notes || ''}`;
+      }
+
+      function buildDueLabel(nextDue) {
+        const diff = nextDue.getTime() - Date.now();
+        if (diff <= 0) return '마감 지남';
+        const hours = Math.floor(diff / 3_600_000);
+        if (hours < 24) return '오늘 마감';
+        if (hours < 48) return '내일 마감';
+        const days = Math.round(diff / 86_400_000);
+        return `마감까지 ${days}일 남음`;
+      }
+
+      function updateCountdown(nextDue) {
+        if (!countdownEl) return;
+        if (countdownTimerId) clearInterval(countdownTimerId);
+        const render = () => {
+          const diff = nextDue.getTime() - Date.now();
+          if (diff <= 0) { countdownEl.textContent = '마감이 지났어요. 다음 수거 시간을 확인하세요.'; return; }
+          const s = Math.floor(diff / 1000);
+          const d = Math.floor(s / 86400);
+          const h = Math.floor((s % 86400) / 3600);
+          const m = Math.floor((s % 3600) / 60);
+          const sec = s % 60;
+          const parts = [];
+          if (d > 0) parts.push(`${d}일`);
+          if (h > 0 || d > 0) parts.push(`${h}시간`);
+          parts.push(`${m}분`, `${sec}초`);
+          countdownEl.textContent = `남은 시간: ${parts.join(' ')}`;
+        };
+        render();
+        countdownTimerId = setInterval(render, 1000);
+      }
+
+      function buildUpcoming(schedule, firstDue) {
+        if (!upcomingList) return;
+        upcomingList.innerHTML = '';
+        let p = new Date(firstDue);
+        for (let i = 0; i < 3; i++) {
+          const li = document.createElement('li');
+          li.className = 'upcoming-item';
+          li.innerHTML = `<time datetime="${p.toISOString()}">${formatFullDate(p)}</time>`;
+          upcomingList.appendChild(li);
+          p = new Date(p.getTime() + 7 * 86_400_000);
+        }
+      }
+
+      function formatFullDate(date) { return `${dayFormatter.format(date)} - ${timeFormatter.format(date)}`; }
+
+      // --- 알림 예약(프리셋) ---
+      function handlePresetReminder() {
+        if (!currentNextDue) return;
+
+        if (!('Notification' in window)) {
+          showReminderStatus('이 브라우저는 알림을 지원하지 않아요.', true);
+          return;
+        }
+        if (Notification.permission !== 'granted') {
+          showReminderStatus('먼저 알림을 허용해주세요.', true);
+          notificationBtn?.focus();
+          return;
+        }
+
+        const checkedBoxes = reminderPresetGroup
+          ? Array.from(reminderPresetGroup.querySelectorAll('input[type="checkbox"]:checked'))
+          : [];
+
+        if (checkedBoxes.length === 0) {
+          showReminderStatus('알림 시간을 하나 이상 선택하세요.', true);
+          return;
+        }
+
+        clearAllPresetReminders(false);
+
+        const schedule = gradeSchedules[activeGrade] || gradeSchedules['1'];
+        const targets = [];
+
+        checkedBoxes.forEach(cb => {
+          const offset = Number(cb.value);
+          if (!Number.isFinite(offset)) return;
+
+          const reminderTime = new Date(currentNextDue.getTime() - offset * 60_000);
+          const delay = reminderTime.getTime() - Date.now();
+          if (delay <= 0) return;
+
+          // 1) 페이지가 열려 있을 때 동작하는 로컬 타이머
+          const tid = setTimeout(() => {
+            sendReminderNotification(schedule, currentNextDue, offset);
+          }, delay);
+          reminderTimeouts.push({ tid, when: reminderTime, offset });
+
+          // 2) 서버에 푸시 스케줄 등록 (페이지 닫혀 있어도 동작)
+          fetch('/api/push/schedule', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              timestamp: reminderTime.getTime(),
+              title: `${schedule.short} 세탁 알림`,
+              body: `${offset}분 남았어요. ${timeFormatter.format(currentNextDue)}까지 ${schedule.location}에 제출하세요.`,
+            }),
+          }).catch(err => console.error('schedule error', err));
+
+          targets.push(reminderTime);
+        });
+
+        if (targets.length === 0) {
+          showReminderStatus('이미 지난 시간이에요. 더 이른 알림을 선택하세요.', true);
+          return;
+        }
+
+        const label = targets.map(t => fullFormatter.format(t)).join(', ');
+        showReminderStatus(`예약 완료: ${label}`, false);
+      }
+
+      function clearAllPresetReminders(announce) {
+        const had = reminderTimeouts.length > 0;
+        reminderTimeouts.forEach(x => clearTimeout(x.tid));
+        reminderTimeouts = [];
+        if (announce && had) showReminderStatus('이 일정의 기존 예약 알림(로컬)을 취소했어요.', false);
+        // 서버에 이미 보낸 푸시는 취소 불가 (simple 버전)
+      }
+
+      // --- 직접 시간 추가 ---
+      function handleAddReminder() {
+        if (!currentNextDue) return;
+        if (!customTimeInput.value) { showReminderStatus('시간을 선택하세요.', true); return; }
+        if (!('Notification' in window)) return showReminderStatus('이 브라우저는 알림을 지원하지 않아요.', true);
+        if (Notification.permission !== 'granted') {
+          showReminderStatus('먼저 알림을 허용해주세요.', true);
+          notificationBtn?.focus();
+          return;
+        }
+
+        const [h, m] = customTimeInput.value.split(':').map(Number);
+        const targetDate = new Date(currentNextDue);
+        targetDate.setHours(h || 0, m || 0, 0, 0);
+        const delay = targetDate.getTime() - Date.now();
+        if (delay <= 0) { showReminderStatus('이미 지난 시간이거나 오늘 마감 시간이 지났어요.', true); return; }
+
+        const schedule = gradeSchedules[activeGrade];
+        const id = Date.now() + Math.random();
+
+        // 1) 페이지 열려 있을 때 동작하는 로컬 타이머
+        const timeoutId = setTimeout(() => {
+          sendReminderNotification(schedule, targetDate, 0);
+          removeCustomReminder(id, false);
+        }, delay);
+
+        const label = fullFormatter.format(targetDate);
+        customReminders.push({ id, timeoutId, time: targetDate, label });
+        renderCustomReminderList();
+
+        // 2) 서버에 푸시 스케줄 등록
+        fetch('/api/push/schedule', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            timestamp: targetDate.getTime(),
+            title: `${schedule.short} 세탁 알림`,
+            body: `${timeFormatter.format(currentNextDue)}까지 ${schedule.location}에 제출하세요.`,
+          }),
+        }).catch(err => console.error('schedule error', err));
+
+        showReminderStatus(`${label} 알림이 예약됐어요.`, false);
+        customTimeInput.value = '';
+      }
+
+      function renderCustomReminderList() {
+        customListEl.innerHTML = '';
+        customReminders.sort((a, b) => a.time - b.time);
+        customReminders.forEach(rem => {
+          const li = document.createElement('li');
+          li.textContent = rem.label;
+          const btn = document.createElement('button');
+          btn.className = 'btn';
+          btn.style.padding = '4px 8px';
+          btn.textContent = '삭제';
+          btn.setAttribute('aria-label', `${rem.label} 알림 삭제`);
+          btn.addEventListener('click', () => removeCustomReminder(rem.id, true));
+          li.appendChild(btn);
+          customListEl.appendChild(li);
+        });
+      }
+
+      function removeCustomReminder(id, announce) {
+        const idx = customReminders.findIndex(r => r.id === id);
+        if (idx >= 0) {
+          clearTimeout(customReminders[idx].timeoutId);
+          const removed = customReminders.splice(idx, 1)[0];
+          renderCustomReminderList();
+          if (announce) showReminderStatus(`${removed.label} 알림이 취소됐어요. (로컬)`, false);
+        }
+      }
+
+      function clearAllCustomReminders(announce) {
+        const had = customReminders.length > 0;
+        customReminders.forEach(r => clearTimeout(r.timeoutId));
+        customReminders = [];
+        renderCustomReminderList();
+        if (announce && had) showReminderStatus('직접 추가한 알림(로컬)을 모두 취소했어요.', false);
+      }
+
+      // --- 알림 전송 (페이지 열려 있을 때용) ---
+      function sendReminderNotification(schedule, targetDateOrDue, offsetMinutes) {
+        const title = `${schedule.short} 세탁 알림`;
+        const dueTimeStr = timeFormatter.format(targetDateOrDue);
+        const body = (typeof offsetMinutes === 'number' && offsetMinutes > 0)
+          ? `${offsetMinutes}분 남았어요. ${dueTimeStr}까지 ${schedule.location}에 도착하세요.`
+          : `지정한 시간이에요! ${dueTimeStr}까지 ${schedule.location}에 도착하세요.`;
+        try {
+          const n = new Notification(title, { body, tag: 'laundry-reminder', renotify: true });
+          n.onclick = () => window.focus();
+        } catch (e) {
+          console.warn('알림 전송 실패:', e);
+        }
+        showReminderStatus('알림을 보냈어요! 다음 수거 시간도 확인해보세요.', false);
+      }
+
+      // --- 제출 버튼 UI 동기화 ---
+      function updateSubmitButtonUI() {
+        const todayKey = new Date().toISOString().slice(0, 10);
+        const submitted = (progress.lastSubmission === todayKey);
+        if (btnTextEl) btnTextEl.textContent = submitted ? '제출 취소' : '제출 완료 표시';
+        const submitBtn = document.querySelector('[data-action="mark-submitted"]');
+        if (submitBtn) submitBtn.classList.toggle('btn-primary', !submitted);
+      }
+
+      // --- 제출 처리 토글 ---
+      function handleSubmissionToggle() {
+        if (!currentNextDue) return;
+
+        const todayKey = new Date().toISOString().slice(0, 10);
+
+        if (progress.lastSubmission === todayKey) {
+          const wasOnTime = !!progress.lastOnTime;
+
+          progress.submissions = Math.max(0, progress.submissions - 1);
+          if (wasOnTime) {
+            progress.onTimeHits = Math.max(0, progress.onTimeHits - 1);
+            progress.streak = Math.max(0, progress.streak - 1);
+          }
+          progress.lastSubmission = null;
+          progress.lastOnTime = null;
+
+          saveProgress();
+          updateProgressUI();
+          updateSubmitButtonUI();
+          showSubmissionStatus('오늘 제출 기록을 취소했어요.', false);
+          return;
+        }
+
+        const ontime = Date.now() <= currentNextDue.getTime();
+        progress.submissions += 1;
+
+        if (ontime) {
+          progress.onTimeHits += 1;
+          progress.streak += 1;
+          showSubmissionStatus('완벽한 타이밍! 연속 기록 +1', false);
+        } else {
+          progress.streak = 0;
+          showSubmissionStatus('조금 늦었어요. 연속 기록이 초기화됩니다.', true);
+        }
+
+        progress.lastSubmission = todayKey;
+        progress.lastOnTime = ontime;
+
+        saveProgress();
+        updateProgressUI();
+        updateSubmitButtonUI();
+        clearAllPresetReminders(false);
+        clearAllCustomReminders(false);
+      }
+
+      function updateProgressUI() {
+        streakCountEl.textContent = progress.streak;
+        submissionsEl.textContent = progress.submissions;
+        UserId.textContent = studentId;
+        const rate = progress.submissions ? Math.round((progress.onTimeHits / progress.submissions) * 100) : 0;
+        onTimeEl.textContent = `${rate}%`;
+      }
+
+      function showReminderStatus(message, isError) {
+        reminderStatusEl.textContent = message;
+        reminderStatusEl.dataset.state = isError ? 'error' : 'ok';
+      }
+      function showSubmissionStatus(message, isError) {
+        submissionStatusEl.textContent = message;
+        submissionStatusEl.dataset.state = isError ? 'error' : 'ok';
+      }
+
+      // --- 알림 권한/버튼 ---
+      function syncNotificationButton() {
+        if (!('Notification' in window)) {
+          const btn = document.getElementById('notification-permission-btn');
+          if (btn) {
+            btn.disabled = true;
+            btn.setAttribute('aria-disabled', 'true');
+            btn.title = '이 브라우저는 알림을 지원하지 않아요.';
+          }
+          if (notificationStatusEl) {
+            notificationStatusEl.textContent = '이 브라우저에서는 알림을 사용할 수 없어요.';
+            notificationStatusEl.dataset.state = 'error';
+          }
+          return;
+        }
+        const permission = Notification.permission;
+        const btn = document.getElementById('notification-permission-btn');
+        if (permission === 'granted') {
+          btn?.setAttribute('aria-label', '알림이 활성화되었어요.');
+          btn && (btn.title = '알림이 활성화되었어요.');
+          if (notificationStatusEl) {
+            notificationStatusEl.textContent = '알림 사용 가능. 예약을 설정해 보세요.';
+            notificationStatusEl.dataset.state = 'ok';
+          }
+        } else if (permission === 'denied') {
+          btn?.setAttribute('aria-label', '알림이 차단되었어요. 브라우저 권한을 업데이트하세요.');
+          btn && (btn.title = '알림이 차단되었어요.');
+          if (notificationStatusEl) {
+            notificationStatusEl.textContent = '알림이 차단되었어요. 브라우저 설정에서 허용으로 변경하세요.';
+            notificationStatusEl.dataset.state = 'error';
+          }
+        } else {
+          btn?.setAttribute('aria-label', '알림을 켜려면 클릭하세요');
+          btn && (btn.title = '알림을 켜려면 클릭하세요');
+          if (notificationStatusEl) {
+            notificationStatusEl.textContent = '알림이 꺼져 있어요. 상단 종 버튼으로 권한을 허용하세요.';
+            notificationStatusEl.dataset.state = 'info';
+          }
+        }
+      }
+
+      async function requestNotificationPermission() {
+        try {
+          const sub = await ensureServiceWorkerAndSubscribe();
+          syncNotificationButton();
+          if (!notificationStatusEl) return;
+
+          if (Notification.permission === 'granted' && sub) {
+            notificationStatusEl.textContent = '알림이 켜졌어요! 원하는 때에 알림을 예약하세요.';
+            notificationStatusEl.dataset.state = 'ok';
+          } else if (Notification.permission === 'denied') {
+            notificationStatusEl.textContent = '알림이 차단되었어요. 브라우저 설정에서 허용하세요.';
+            notificationStatusEl.dataset.state = 'error';
+          } else {
+            notificationStatusEl.textContent = '알림 요청이 취소되었어요.';
+            notificationStatusEl.dataset.state = 'info';
+          }
+        } catch (e) {
+          console.error(e);
+          notificationStatusEl.textContent = '알림 권한 요청 중 문제가 발생했어요.';
+          notificationStatusEl.dataset.state = 'error';
+        }
+      }
+
+      // 🔔 모달 헬퍼
+      function openNotificationModal(){
+        if (!notifModal) return;
+        const hint = document.getElementById('notif-modal-hint');
+        if (Notification.permission === 'granted') {
+          hint.textContent = '알림이 이미 켜져 있어요. 아래 예약 기능을 사용해 보세요.';
+        } else if (Notification.permission === 'default') {
+          hint.textContent = '브라우저 팝업이 보이면 "허용"을 눌러주세요.';
+        } else {
+          hint.textContent = '이전에 차단하셨어요. 주소창 옆 자물쇠 → 사이트 설정 → 알림을 "허용"으로 변경하세요.';
+        }
+        notifModal.classList.add('open');
+        document.body.classList.add('modal-lock');
+        btnAllowNotif?.focus();
+      }
+      function closeNotificationModal(){
+        if (!notifModal) return;
+        notifModal.classList.remove('open');
+        document.body.classList.remove('modal-lock');
+      }
+
+      // --- 디버그 버튼 ---
+      const notifyNowBtn = document.getElementById('notify-now');
+      const notify1mBtn = document.getElementById('notify-1min');
+      const debugEl = document.getElementById('debug-line');
+
+      if (notifyNowBtn) {
+        notifyNowBtn.addEventListener('click', () => {
+          if (Notification.permission !== 'granted') {
+            document.getElementById('notification-permission-btn')?.click();
+            return;
+          }
+          const schedule = gradeSchedules[activeGrade];
+          sendReminderNotification(schedule, new Date(), 0);
+        });
+      }
+
+      if (notify1mBtn) {
+        notify1mBtn.addEventListener('click', () => {
+          if (Notification.permission !== 'granted') {
+            document.getElementById('notification-permission-btn')?.click();
+            return;
+          }
+          const when = new Date(Date.now() + 60_000);
+          if (debugEl) debugEl.textContent = '예약됨(로컬): ' + when.toLocaleString();
+          const schedule = gradeSchedules[activeGrade];
+          setTimeout(() => sendReminderNotification(schedule, when, 0), 60_000);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

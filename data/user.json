@@ -1,0 +1,405 @@
+{
+  "users": [
+    {
+      "studentId": "1234",
+      "passwordHash": "s1$7eae0abbabbda8ed548e8e42a9356ee5$49ef45715212d007d4305bb5bd14543aeb0b3f55d7aeb605b9d96256701af588689974892f10b4219775970958031216b3ebf4435cd5d4cb3ee832521b494759",
+      "createdAt": "2025-09-23T14:09:38.690Z"
+    },
+    {
+      "studentId": "2408",
+      "passwordHash": "s1$fecc6f8f0654e6308f23b6872b58103b$1f0348b507eaad4a37593f7528a9f4f0a3364a18ebe2a1d650072307aabda80545fdb83bf817b68570db7a1eb8c843f11c686551be763612738bd44946b763ee",
+      "createdAt": "2025-11-11T12:40:26.847Z"
+    },
+    {
+      "studentId": "3701",
+      "passwordHash": "s1$a4828e474f90a622301b426de3684281$43a5d2353f06c0b67d0f7ceea86948a7a21ce4af1eeb16599ac53b22c708eeec5a6cf8102b48b386cd3cb23fb761f6be142ccb68e3995421ca01cac1e301ca94",
+      "createdAt": "2025-11-25T13:15:03.949Z"
+    },
+    {
+      "studentId": "2222",
+      "passwordHash": "s1$6bb41ab7d627c7dfa335305ea4a47f52$9542242f2526156bc0138fe24dc46f5b4808f406384a784f2cbc131e5d1e8dbce931849e38d151b88abccb76b390afd024da4cf7ecd713309486456712e4b88b",
+      "createdAt": "2025-11-25T15:16:21.283Z"
+    }
+  ],
+  "sessions": [
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-09-23T14:09:42.725Z",
+      "sessionId": "2f3ca159-1863-4257-bba0-78f265cfb1eb"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-10-28T12:27:54.645Z",
+      "sessionId": "9c090082-f4d8-499d-bd13-a19811404108"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-10-28T12:49:28.359Z",
+      "sessionId": "e7c2968e-6ae6-4b16-b851-5ff926ceda64"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-10-28T13:19:23.050Z",
+      "sessionId": "fcfa3434-cbe8-49ff-8f6e-bbc76b82f58c"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-10-28T13:42:34.024Z",
+      "sessionId": "c4424e50-b3a8-4ca8-82f8-88a575bfa19e"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-10-28T13:48:17.494Z",
+      "sessionId": "15f5a4ea-c1a7-4e81-8a21-bfb67097820f"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T12:18:07.377Z",
+      "sessionId": "8e7cc391-04bc-4dd0-bac9-e86cdd9ea671"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T12:35:11.351Z",
+      "sessionId": "4ee55836-1aa8-4b77-903f-d81bbe873210"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T12:40:06.589Z",
+      "sessionId": "d0c92d6c-3088-404c-ae73-6a7effc0975d"
+    },
+    {
+      "studentId": "2408",
+      "loggedInAt": "2025-11-11T12:40:27.649Z",
+      "sessionId": "6bcff4bc-7feb-4866-bbd4-d2d4de177beb"
+    },
+    {
+      "studentId": "2408",
+      "loggedInAt": "2025-11-11T12:40:55.134Z",
+      "sessionId": "2a3d92d2-6453-46d1-a0d4-c16bb903357d"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T12:41:43.403Z",
+      "sessionId": "3e5b8042-aa26-49fe-8225-c4a62e5d72a6"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T12:46:14.368Z",
+      "sessionId": "e55fbe0f-be90-4ec0-b2a4-28988fad6744"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T12:51:50.154Z",
+      "sessionId": "7c00f386-01cc-41cb-b9bb-25705c58ff29"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T12:55:34.124Z",
+      "sessionId": "c8485c2f-b0d0-4dc9-989f-dea1aa3dcb42"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T13:00:12.197Z",
+      "sessionId": "0d28edba-ab4e-4b8e-8618-f466b905be99"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-11T13:03:15.047Z",
+      "sessionId": "b1bb2621-df16-4e87-8342-1a99cd9c72e8"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T13:05:30.736Z",
+      "sessionId": "11f0ee45-204c-4748-918b-70ff16acb293"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T13:05:39.967Z",
+      "sessionId": "2d958f56-2508-4fba-a894-ab063eb19f42"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T13:10:02.687Z",
+      "sessionId": "1a089ca2-9c08-478e-9786-442b998da84e"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T13:11:16.757Z",
+      "sessionId": "93306a5a-4a42-4a16-bf2e-70333928d123"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T13:12:25.322Z",
+      "sessionId": "c867204d-c719-47a0-a2e4-6f9f832ea1ba"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T13:13:21.370Z",
+      "sessionId": "dfd7ec6c-f443-421a-b232-cac20e3c3eba"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T13:24:33.412Z",
+      "sessionId": "34560cd6-9cff-43b0-bedc-48f3c9465bc3"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T13:41:25.310Z",
+      "sessionId": "a383e930-f289-44a7-b2d9-e16ee849d4cc"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T13:45:20.047Z",
+      "sessionId": "66d042a2-edd0-4835-9c8d-227fb00aa227"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-11T13:50:49.337Z",
+      "sessionId": "eeca4d4d-939b-4c43-81f2-c2163ff62f5d"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T12:32:50.320Z",
+      "sessionId": "dc5cc9f8-bbdc-4712-9097-86d0750cff76"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T13:15:05.561Z",
+      "sessionId": "fe9878cf-71e6-4510-a8cb-90d6ba985190"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T13:30:18.550Z",
+      "sessionId": "c1af6b23-e03b-46f5-a40e-b0d35fa87442"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T13:32:57.503Z",
+      "sessionId": "0828e1cd-4bda-4bc9-b76b-94b2b3ffd8b5"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T13:36:39.105Z",
+      "sessionId": "769ca755-cc2f-4c73-a53e-96fd39b12527"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T13:36:49.062Z",
+      "sessionId": "93b86dd0-293c-4771-9855-7de24f615d0d"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T13:37:00.544Z",
+      "sessionId": "b8680155-4de2-4cb6-bf28-46f8fdaa5293"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T13:48:00.066Z",
+      "sessionId": "24046a5d-6bd6-4c4d-9750-aa25d1dc400d"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T13:48:11.260Z",
+      "sessionId": "600c28bf-f23e-4d15-b7b6-4e6bf02e12d5"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T13:59:38.372Z",
+      "sessionId": "2f1aeb73-dbaf-418c-bdec-b30961d692ae"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T13:59:45.409Z",
+      "sessionId": "fa055012-1821-4756-a991-709df8ca506b"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T14:13:26.184Z",
+      "sessionId": "3802fad3-6f22-499b-88eb-557aeeb573bc"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T14:25:27.702Z",
+      "sessionId": "6adf50d5-85e3-4766-acb1-1e326cb0cf1b"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T14:35:43.107Z",
+      "sessionId": "e8ccb791-886a-4134-b50f-06aaccd8a560"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T14:45:01.590Z",
+      "sessionId": "540d0732-0555-48f2-b00b-4d43ff01a0dd"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T14:45:47.199Z",
+      "sessionId": "4143e3aa-2030-4bd0-9b98-5d102c39a00f"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T14:51:22.709Z",
+      "sessionId": "47fa2043-9637-44d8-a6b6-ca06e379dc33"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T14:52:31.887Z",
+      "sessionId": "30e5c655-c182-4ebd-b38f-e84d0702c19d"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T15:11:45.903Z",
+      "sessionId": "ce23116c-7eb9-4631-ac90-0eca3ad9352f"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T15:11:59.592Z",
+      "sessionId": "8ab181ad-2df2-45ae-a40c-67406255a0e9"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T15:12:33.689Z",
+      "sessionId": "31a19dea-f538-45be-b4dc-adbf604c0357"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T15:12:43.343Z",
+      "sessionId": "9888c5ee-0877-4e6a-af0d-9230c3362001"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T15:15:14.513Z",
+      "sessionId": "e3c961f5-e8c0-4e9f-a41e-3453fe78f804"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T15:16:05.530Z",
+      "sessionId": "fe78f3f1-ba35-42ef-b92b-1a57b17c3181"
+    },
+    {
+      "studentId": "2222",
+      "loggedInAt": "2025-11-25T15:16:24.590Z",
+      "sessionId": "97107808-d267-4659-b2c4-eddde3d45bbc"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T15:16:35.232Z",
+      "sessionId": "c4473076-ed65-478d-88c5-97ad34bf1eb5"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T15:50:42.632Z",
+      "sessionId": "d1543786-9b07-4548-a706-45ae947343bb"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T15:51:07.093Z",
+      "sessionId": "d844360d-9cc7-46b4-8356-637809b4436e"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T15:51:28.398Z",
+      "sessionId": "b1f1f3ab-7a38-411b-aae4-2937e90bf70e"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T15:52:20.501Z",
+      "sessionId": "d04551d1-0c03-4aea-8159-b35a9517de2a"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T16:10:54.510Z",
+      "sessionId": "21afdd15-085f-494a-8463-95fadf152281"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T16:11:29.495Z",
+      "sessionId": "a4641b1a-f9d5-4f85-bebb-85a5520570f8"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T16:11:44.702Z",
+      "sessionId": "9fedcab9-30ab-4de7-a340-d672b1f99fcc"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T16:20:58.610Z",
+      "sessionId": "5451e316-79b7-4337-8336-bd18f13a26e0"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T16:21:08.469Z",
+      "sessionId": "c6e626b6-d7b1-4da8-97c9-4872d1582308"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T16:34:21.206Z",
+      "sessionId": "6a70612b-c59f-4540-b13b-03ba04265fc7"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T16:34:34.671Z",
+      "sessionId": "0983abad-c015-49e6-bd82-c507863d72df"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T17:00:38.097Z",
+      "sessionId": "b4945777-fa26-4b56-9432-994ec47987b5"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T17:00:43.538Z",
+      "sessionId": "5bcf74b5-3a71-406c-9a11-3ce1f23d8898"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-11-25T17:11:03.356Z",
+      "sessionId": "e5315326-afe9-43d0-acfc-8cc279dea912"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T17:11:12.127Z",
+      "sessionId": "332eba96-0ba8-4352-ad4e-bc7da9abbf56"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-11-25T17:12:49.736Z",
+      "sessionId": "e298a95f-03a7-4c8f-b08d-8968b224aa87"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-12-01T13:48:42.443Z",
+      "sessionId": "b7c4f869-ae52-4943-b2ef-11eeda1710fd"
+    },
+    {
+      "studentId": "3701",
+      "loggedInAt": "2025-12-01T13:59:20.958Z",
+      "sessionId": "f012d73c-fec4-4689-ac0d-dca6656b7c77"
+    },
+    {
+      "studentId": "1234",
+      "loggedInAt": "2025-12-01T13:59:26.745Z",
+      "sessionId": "ac52d7ba-ad8f-4f21-8865-f5898e3e3e26"
+    }
+  ],
+  "laundrySchedule": {
+    "weekday": 2,
+    "hour": 13,
+    "minute": 11
+  },
+  "gradeLaundrySchedule": {
+    "1": [
+      1764130260000,
+      1764694980000,
+      1764906120000,
+      1765900860000
+    ],
+    "2": [
+      -61409863612000
+    ],
+    "3": [
+      1764916380000
+    ]
+  }
+}
